@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fitz-jyro-calisnao-cv.pdf — jboy.dev</title>
+  <meta name="description" content="Interactive A4 CV and project portfolio for Fitz Jyro Calisnao (jboy.dev)." />
+  <link rel="icon" type="image/png" href="img/jboy-dev-circle.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;500&family=Noto+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- PDF Viewer Top Toolbar -->
+  <header class="viewer-toolbar" role="banner">
+    <div class="toolbar-group toolbar-left">
+      <button
+        id="toggle-outline"
+        class="toolbar-btn"
+        type="button"
+        aria-label="Toggle document outline"
+        aria-expanded="true"
+        title="Toggle Outline"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 3.5H14M2 8H14M2 12.5H14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="doc-identity">
+        <span class="doc-filename" id="toolbar-filename">fitz-jyro-calisnao-cv.pdf</span>
+        <span class="doc-meta-sep" aria-hidden="true">·</span>
+        <span class="doc-page-count">Page 1 / 1</span>
+      </div>
+    </div>
+
+    <div class="toolbar-group toolbar-center" aria-label="Zoom controls">
+      <button id="zoom-out" class="toolbar-btn" type="button" aria-label="Zoom out" title="Zoom out (-)">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3.5 8H12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+      </button>
+      <span id="zoom-label" class="zoom-label" aria-live="polite">100%</span>
+      <button id="zoom-in" class="toolbar-btn" type="button" aria-label="Zoom in" title="Zoom in (+)">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 3.5V12.5M3.5 8H12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+      </button>
+      <button id="zoom-fit" class="toolbar-btn toolbar-text-btn" type="button" title="Fit page width">
+        Fit
+      </button>
+    </div>
+
+    <div class="toolbar-group toolbar-right">
+      <button id="copy-email-btn" class="toolbar-btn toolbar-text-btn" type="button" title="Copy email address">
+        Copy Email
+      </button>
+      <button id="print-pdf-btn" class="toolbar-btn toolbar-primary-btn" type="button" title="Print or Save as PDF (Ctrl+P)">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 6V2.5H12V6M4 11.5H2.5V7.5C2.5 6.95 2.95 6.5 3.5 6.5H12.5C13.05 6.5 13.5 6.95 13.5 7.5V11.5H12M4 9.5H12V13.5H4V9.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+        </svg>
+        <span>Print / PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="viewer-shell">
+    <!-- Collapsible PDF Bookmarks / Outline Sidebar -->
+    <aside id="outline-sidebar" class="outline-sidebar" aria-label="Document outline">
+      <div class="outline-header">Bookmarks</div>
+      <nav class="outline-nav">
+        <a href="#sec-header" class="outline-link is-active" data-section="sec-header">Header &amp; Contact</a>
+        <a href="#sec-summary" class="outline-link" data-section="sec-summary">About Me</a>
+        <a href="#sec-projects" class="outline-link" data-section="sec-projects">Projects &amp; Systems</a>
+        <div id="outline-projects" class="outline-sublist"></div>
+        <a href="#sec-experience" class="outline-link" data-section="sec-experience">Experience</a>
+        <a href="#sec-tech-stack" class="outline-link" data-section="sec-tech-stack">Tech Stack</a>
+        <a href="#sec-education" class="outline-link" data-section="sec-education">Education</a>
+        <a href="#sec-skills" class="outline-link" data-section="sec-skills">Skills &amp; Credentials</a>
+      </nav>
+      <div class="outline-footer">
+        <p class="outline-hint">Use the toolbar to zoom, copy email, or print/export as an A4 PDF.</p>
+      </div>
+    </aside>
+
+    <!-- Scrollable PDF Viewer Canvas -->
+    <main id="viewer-canvas" class="viewer-canvas" tabindex="-1">
+      <div id="zoom-stage" class="zoom-stage">
+        <article class="a4-sheet" aria-label="Curriculum Vitae Document">
+          <!-- CV Header -->
+          <section id="sec-header" class="cv-header">
+            <div class="cv-header-main">
+              <h1 id="cv-name" class="cv-name"></h1>
+              <p id="cv-title" class="cv-title"></p>
+            </div>
+            <ul id="cv-contact" class="cv-contact" aria-label="Contact information"></ul>
+          </section>
+
+          <hr class="cv-rule" />
+
+          <!-- About Me -->
+          <section id="sec-summary" class="cv-section">
+            <h2 class="cv-section-title">About Me</h2>
+            <p id="cv-summary" class="cv-body"></p>
+          </section>
+
+          <!-- Projects & Systems -->
+          <section id="sec-projects" class="cv-section">
+            <h2 class="cv-section-title">Projects &amp; Systems (Demo Case Studies)</h2>
+            <div id="cv-projects" class="cv-projects"></div>
+          </section>
+
+          <!-- Experience -->
+          <section id="sec-experience" class="cv-section">
+            <h2 class="cv-section-title">Experience</h2>
+            <div id="cv-experience" class="cv-stack"></div>
+          </section>
+
+          <!-- Tech Stack -->
+          <section id="sec-tech-stack" class="cv-section">
+            <h2 class="cv-section-title">Tech Stack</h2>
+            <div id="cv-tech-stack" class="tech-stack-list"></div>
+          </section>
+
+          <!-- Education -->
+          <section id="sec-education" class="cv-section">
+            <h2 class="cv-section-title">Education</h2>
+            <div id="cv-education" class="cv-stack"></div>
+          </section>
+
+          <!-- Skills & Credentials -->
+          <section id="sec-skills" class="cv-section">
+            <h2 class="cv-section-title">Skills, Certifications &amp; Languages</h2>
+            <dl id="cv-skills" class="cv-skills-grid"></dl>
+          </section>
+
+          <!-- Document Footer -->
+          <footer class="cv-footer">
+            <span id="cv-footer-domain"></span>
+            <span id="cv-footer-updated"></span>
+          </footer>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <!-- Interactive Project Detail Modal (PDF Attachment / Annotation Preview) -->
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <div>
+          <p id="dialog-meta" class="dialog-meta"></p>
+          <h3 id="dialog-title" class="dialog-title"></h3>
+        </div>
+        <button id="dialog-close" class="dialog-close" type="button" aria-label="Close project details">
+          &times;
+        </button>
+      </div>
+      <p id="dialog-summary" class="dialog-summary"></p>
+      <div id="dialog-tags" class="dialog-tags"></div>
+      <h4 class="dialog-subheading">Key Highlights</h4>
+      <ul id="dialog-highlights" class="dialog-highlights"></ul>
+      <div class="dialog-actions">
+        <a id="dialog-live" class="dialog-link dialog-link-primary" href="#" target="_blank" rel="noopener noreferrer">
+          Open Live Project &#8599;
+        </a>
+        <a id="dialog-repo" class="dialog-link" href="#" target="_blank" rel="noopener noreferrer">
+          View Source &#8599;
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
