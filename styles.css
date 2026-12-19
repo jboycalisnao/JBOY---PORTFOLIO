@@ -1030,7 +1030,7 @@ body {
    ========================================================= */
 @page {
   size: A4;
-  margin: 0;
+  margin: 12mm 0;
 }
 
 @media print {
@@ -1070,10 +1070,23 @@ body {
 
   .a4-sheet {
     width: 210mm;
-    min-height: 297mm;
+    min-height: auto;
     box-shadow: none;
     transform: none !important;
-    padding: 16mm 18mm;
+    padding: 4mm 17mm;
+  }
+
+  .cv-section-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .project-entry,
+  .tech-group,
+  .cv-stack > div,
+  .cv-skills-grid {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .project-entry {
